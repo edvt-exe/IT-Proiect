@@ -3,7 +3,7 @@
 :root {
   --blue: #2B4ED6;
   --white: #ffffff;
-  --shadow: 0 1px 14px #021b2c;
+  --shadow: #021b2c;
 }
 
 * {
@@ -13,6 +13,16 @@
 }
 
 body {
-  font-family: "Monsterrat", sans-serif;
+  font-family: "Montserrat", sans-serif;
   background: var(--white);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
 }

@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Montserrat+Alternates:wght@700&display=swap");
+
+:root {
+  --blue: #2B4ED6;
+  --white: #ffffff;
+  --shadow: 0 1px 14px #021b2c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Monsterrat", sans-serif;
+  background: var(--white);
+}

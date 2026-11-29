@@ -7,7 +7,7 @@ import twitch from '../../assets/twitch.svg'
 export default function Footer() {
     return (
         <footer className="footer">
-            <div className="social">
+            <div className="social-wrapper">
                 <a href="https://www.instagram.com/it_lsac/" target="_blank">
                     <img src={instagram} alt="Instagram" />
                 </a>

@@ -1,0 +1,31 @@
+.input img {
+    width: 34px;
+    height: 34px;
+}
+
+.input {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    width: 100%;
+    padding: 10px 16px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+.input input {
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    flex: 1;
+    min-width: 0;
+    background: none;
+}
+
+.input input::placeholder {
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 500;
+}

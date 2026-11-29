@@ -5,7 +5,7 @@ import logo from '../../assets/logo.svg'
 export default function Header() {
     return (
         <header className="header">
-            <Link to="/" className="brand">
+            <Link to="/" className="brand-wrapper">
                 <span className="brand-text">Vlog</span>
                 <img className="brand-logo" src={logo} alt="Vlog IT" />
             </Link>

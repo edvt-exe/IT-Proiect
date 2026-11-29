@@ -6,10 +6,9 @@
 
 .background-turtle {
     position: absolute;
-    left: 9%;
-    top: 66px;
-    width: min(26vw, 502px);
-    background: #FAFBFB;
+    left: 10%;
+    top: 40px;
+    width: min(26vw, 450px);
 }
 
 .background-stick {
@@ -22,8 +21,8 @@
 
 .background-characters {
     position: absolute;
-    left: 0;
+    left: 125px;
     bottom: 0;
-    width: 67.24vw;
+    width: 55vw;
     mix-blend-mode: multiply;
 }

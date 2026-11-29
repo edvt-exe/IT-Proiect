@@ -3,11 +3,12 @@ import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import Register from './components/Register/Register.jsx';
 import Login from './pages/Login/Login.jsx';
+import ForgotPassword from './components/ForgotPassword/ForgotPassword.jsx';
 
 
 function Layout() {
     const location = useLocation();
-    const hideFooter = location.pathname === '/login' || location.pathname === '/register';
+    const hideFooter = location.pathname === '/login' || location.pathname === '/register' || location.pathname === '/forgot-password';
     return (
         <>
             <Header />
@@ -27,6 +28,7 @@ function App() {
                 <Route path="/vlogs" element={<h2>Vlogs</h2>} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
             </Route>
         </Routes>
 

@@ -6,6 +6,7 @@ import Login from './pages/Login/Login.jsx';
 import ForgotPassword from './components/ForgotPassword/ForgotPassword.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Profile from './pages/Profile/Profile.jsx';
+import Vlogs from './pages/Vlogs/Vlogs.jsx';
 
 function Layout() {
     const location = useLocation();
@@ -26,7 +27,7 @@ export default function App() {
         <Routes>
             <Route element={<Layout />}>
                 <Route path="/" element={<h2>Home</h2>} />
-                <Route path="/vlogs" element={<h2>Vlogs</h2>} />
+                <Route path="/vlogs" element={<Vlogs />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />

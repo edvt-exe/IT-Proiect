@@ -26,3 +26,9 @@
     width: 55vw;
     mix-blend-mode: multiply;
 }
+
+.vlogs .background-turtle {
+    left: -1.1vw;
+    top: 216px;
+    width: 26.1vw;
+}

@@ -4,7 +4,8 @@ import Footer from './components/Footer/Footer.jsx';
 import Register from './components/Register/Register.jsx';
 import Login from './pages/Login/Login.jsx';
 import ForgotPassword from './components/ForgotPassword/ForgotPassword.jsx';
-
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import Profile from './pages/Profile/Profile.jsx';
 
 function Layout() {
     const location = useLocation();
@@ -12,7 +13,7 @@ function Layout() {
     return (
         <>
             <Header />
-            <main className="container">
+            <main className='container'>
                 <Outlet />
             </main>
             {!hideFooter && <Footer />}
@@ -20,7 +21,7 @@ function Layout() {
     );
 }
 
-function App() {
+export default function App() {
     return (
         <Routes>
             <Route element={<Layout />}>
@@ -29,10 +30,8 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             </Route>
         </Routes>
-
     );
 }
-
-export default App

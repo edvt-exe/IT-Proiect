@@ -3,7 +3,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
-import { userModel } from './models.js';
+import { userModel, vlogModel } from './models.js';
 
 const app = express();
 const PORT = 2005;
@@ -14,7 +14,7 @@ app.use(express.json());
 mongoose
   .connect(process.env.MONGO_URL)
   .then(() => {
-    console.log('connected to mongoDB');
+    console.log('connected to the database');
   })
   .catch((e) => {
     console.log(e);
@@ -23,7 +23,6 @@ mongoose
 app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
-
 
 async function getUser(req) {
   if (!req.headers.userid) {
@@ -58,12 +57,12 @@ app.post('/api/auth/register', async (req, res) => {
     return res.status(400).json({ error: 'invalid email' });
   }
   if (password.length < 6) {
-    return res.status(400).json({ error: 'password must be at least 6 characters long' });
+    return res.status(400).json({ error: 'the password must be at least 6 characters long' });
   }
 
   const exists = await userModel.findOne({ email });
   if (exists) {
-    return res.status(409).json({ error: 'an email already has an account with this email' });
+    return res.status(409).json({ error: 'an account with this email already exists' });
   }
 
   const hash = bcrypt.hashSync(password, 10);
@@ -72,12 +71,13 @@ app.post('/api/auth/register', async (req, res) => {
   res.status(201).json({ message: 'account created' });
 });
 
+// login
 app.post('/api/auth/login', async (req, res) => {
   const { password } = req.body;
   const email = (req.body.email || '').trim().toLowerCase();
 
   if (!email || !password) {
-    return res.status(400).json({ error: 'complete email and password' });
+    return res.status(400).json({ error: 'complete the email and password fields' });
   }
 
   const user = await userModel.findOne({ email });
@@ -95,6 +95,138 @@ app.get('/api/auth/me', async (req, res) => {
   }
 
   res.json({ user: cleanUser(user) });
+});
+
+function makeVlog(vlog, user) {
+  return {
+    id: vlog.id,
+    title: vlog.title,
+    description: vlog.description,
+    image: vlog.image,
+    video: vlog.video,
+    views: vlog.views,
+    author: vlog.author,
+    likes: vlog.likes.length,
+    liked: user ? vlog.likes.includes(user.id) : false,
+    tags: vlog.tags,
+  };
+}
+
+function makeTags(text) {
+  const result = [];
+  const parts = (text || '').split(',');
+
+  for (const part of parts) {
+    const tag = part.trim().toLowerCase();
+    if (tag !== '' && !result.includes(tag)) {
+      result.push(tag);
+    }
+  }
+  return result;
+}
+
+app.get('/api/vlogs', async (req, res) => {
+  const user = await getUser(req);
+
+  const filter = {};
+  if (req.query.tags) {
+    filter.tags = { $in: req.query.tags.split(',') };
+  }
+
+  const vlogs = await vlogModel.find(filter).sort({ _id: -1 });
+  res.json({ vlogs: vlogs.map((v) => makeVlog(v, user)) });
+});
+
+app.get('/api/vlogs/top', async (req, res) => {
+  const user = await getUser(req);
+
+  const vlogs = await vlogModel.find();
+  vlogs.sort((a, b) => b.likes.length - a.likes.length);
+
+  const top = vlogs.slice(0, 3);
+  res.json({ vlogs: top.map((v) => makeVlog(v, user)) });
+});
+
+app.get('/api/vlogs/mine', async (req, res) => {
+  const user = await getUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'you must be logged in' });
+  }
+
+  const vlogs = await vlogModel.find({ userId: user.id }).sort({ _id: -1 });
+  res.json({ vlogs: vlogs.map((v) => makeVlog(v, user)) });
+});
+
+app.get('/api/vlogs/:id', async (req, res) => {
+  const user = await getUser(req);
+
+  const vlog = await vlogModel.findById(req.params.id);
+  if (!vlog) {
+    return res.status(404).json({ error: 'the vlog does not exist' });
+  }
+
+  vlog.views = vlog.views + 1;
+  await vlog.save();
+
+  res.json({ vlog: makeVlog(vlog, user) });
+});
+
+app.post('/api/vlogs', async (req, res) => {
+  const user = await getUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'you must be logged in' });
+  }
+
+  const { title, description, tags } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: 'the title is required' });
+  }
+
+  const vlog = await vlogModel.create({
+    userId: user.id,
+    author: user.name,
+    title,
+    description: description || '',
+    tags: makeTags(tags),
+  });
+
+  res.status(201).json({ id: vlog.id });
+});
+
+app.post('/api/vlogs/:id/like', async (req, res) => {
+  const user = await getUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'you must be logged in' });
+  }
+
+  const vlog = await vlogModel.findById(req.params.id);
+  if (!vlog) {
+    return res.status(404).json({ error: 'the vlog does not exist' });
+  }
+
+  const liked = vlog.likes.includes(user.id);
+  if (liked) {
+    vlog.likes = vlog.likes.filter((id) => id !== user.id);
+  } else {
+    vlog.likes.push(user.id);
+  }
+  await vlog.save();
+
+  res.json({ liked: !liked, likes: vlog.likes.length });
+});
+
+app.get('/api/tags', async (req, res) => {
+  const search = (req.query.search || '').toLowerCase();
+
+  const all = await vlogModel.distinct('tags');
+  const found = all.filter((t) => t.includes(search));
+
+  found.sort();
+  res.json({ tags: found });
+});
+
+app.use((err, req, res, next) => {
+  res.status(400).json({ error: err.message });
 });
 
 app.listen(PORT, () => {

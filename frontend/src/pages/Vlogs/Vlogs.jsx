@@ -12,6 +12,7 @@ export default function Vlogs() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [vlogs, setVlogs] = useState([]);
+  const [top, setTop] = useState([]);
   const [search, setSearch] = useState('');
   const [active, setActive] = useState(null);
   const [error, setError] = useState('');
@@ -20,6 +21,16 @@ export default function Vlogs() {
     api('/vlogs')
       .then((data) => setVlogs(data.vlogs))
       .catch((err) => setError(err.message));
+  }, [user]);
+
+  function loadTop() {
+    api('/vlogs/top')
+      .then((data) => setTop(data.vlogs))
+      .catch((err) => setError(err.message));
+  }
+
+  useEffect(() => {
+    loadTop();
   }, [user]);
 
   async function openVlog(vlog) {
@@ -37,6 +48,7 @@ export default function Vlogs() {
     try {
       const data = await api('/vlogs/' + vlog.id + '/like', 'POST');
       setVlogs(vlogs.map((v) => (v.id === vlog.id ? { ...v, liked: data.liked, likes: data.likes } : v)));
+      loadTop();
     } catch (err) {
       setError(err.message);
     }
@@ -67,6 +79,15 @@ export default function Vlogs() {
             </div>
             {shown.length === 0 && <p className='empty'>No vlogs found.</p>}
           </section>
+
+          <aside className='panel-container panel-top'>
+            <h2 className='panel-title'>MOST LIKED</h2>
+            <div className='cards-wrapper one'>
+              {top.map((vlog) => (
+                <VlogCard key={vlog.id} vlog={vlog} onOpen={openVlog} onLike={handleLike} />
+              ))}
+            </div>
+          </aside>
         </div>
       </div>
 

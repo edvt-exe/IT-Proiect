@@ -1,7 +1,7 @@
 import './VlogCard.css';
 import { BASE } from '../../api.js';
 import likeOff from '../../assets/like.svg';
-import likeOn from '../../assets/like-on.svg';
+import likeOn from '../../assets/like.svg';
 
 export default function VlogCard({ vlog, onOpen, onLike }) {
   return (

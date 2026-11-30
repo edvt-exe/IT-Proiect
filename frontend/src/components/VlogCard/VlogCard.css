@@ -54,3 +54,19 @@
   font-size: 12px;
   text-transform: uppercase;
 }
+
+.vcard-like {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.vcard-like img {
+  width: 26px;
+  height: 26px;
+}

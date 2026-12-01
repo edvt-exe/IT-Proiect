@@ -17,12 +17,14 @@ export default function Vlogs() {
   const [active, setActive] = useState(null);
   const [error, setError] = useState('');
 
+  // incarca vlogurile cand se deschide pagina sau se schimba userul
   useEffect(() => {
     api('/vlogs')
       .then((data) => setVlogs(data.vlogs))
       .catch((err) => setError(err.message));
   }, [user]);
 
+  // incarca cele mai apreciate vloguri
   function loadTop() {
     api('/vlogs/top')
       .then((data) => setTop(data.vlogs))
@@ -33,12 +35,14 @@ export default function Vlogs() {
     loadTop();
   }, [user]);
 
+  // deschide un vlog (backendul ii creste si numarul de views)
   async function openVlog(vlog) {
     const data = await api('/vlogs/' + vlog.id);
     setActive(data.vlog);
     setVlogs(vlogs.map((v) => (v.id === vlog.id ? { ...v, views: data.vlog.views } : v)));
   }
 
+  // like sau unlike; daca nu esti logat, te trimite la login
   async function handleLike(vlog) {
     if (!user) {
       navigate('/login');
@@ -54,11 +58,12 @@ export default function Vlogs() {
     }
   }
 
+  // cautarea de sus filtreaza dupa titlu
   const shown = vlogs.filter((v) => v.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className='page-container'>
-      <Background items={['stick']} />
+      <Background items={['turtle', 'stick']} page='vlogs' />
 
       <div className='vlogs-wrapper'>
         <div className='search-wrapper'>

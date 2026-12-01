@@ -3,12 +3,42 @@
 }
 
 .vcard-thumb {
-  aspect-ratio: 16 / 9;
+  height: 12vw;
   overflow: hidden;
   background: var(--gray);
   border-radius: 25px;
   box-shadow: 0 0 22px rgba(255, 255, 255, 0.55);
   cursor: pointer;
+}
+
+.vcard-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 62px;
+  margin-top: 18px;
+}
+
+.vcard-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tags-wrapper {
+  display: flex;
+  gap: 8px;
+  height: 26px;
+  margin-top: 10px;
+  overflow: hidden;
 }
 
 .vcard-thumb img {
@@ -18,33 +48,9 @@
   object-fit: cover;
 }
 
-.vcard-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 18px;
-}
-
-.vcard-title {
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 1.1;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-
 .vcard-views {
   margin-top: 6px;
   font-size: 15px;
-}
-
-.tags-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
 }
 
 .tags-wrapper span {

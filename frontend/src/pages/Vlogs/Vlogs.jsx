@@ -18,6 +18,7 @@ export default function Vlogs() {
   const [search, setSearch] = useState('');
   const [tags, setTags] = useState([]);
   const [showFilter, setShowFilter] = useState(false);
+  const [pageNr, setPageNr] = useState(1);
   const [active, setActive] = useState(null);
   const [error, setError] = useState('');
 
@@ -59,6 +60,9 @@ export default function Vlogs() {
   }
 
   const shown = vlogs.filter((v) => v.title.toLowerCase().includes(search.toLowerCase()));
+  const perPage = 6;
+  const pages = Math.ceil(shown.length / perPage);
+  const visible = shown.slice((pageNr - 1) * perPage, pageNr * perPage);
 
   return (
     <div className='page-container'>
@@ -66,7 +70,14 @@ export default function Vlogs() {
 
       <div className='vlogs-wrapper'>
         <div className='search-wrapper'>
-          <input placeholder='Search' value={search} onChange={(e) => setSearch(e.target.value)} />
+          <input
+            placeholder='Search'
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPageNr(1);
+            }}
+          />
           <img src={searchIcon} alt='' />
         </div>
 
@@ -79,17 +90,39 @@ export default function Vlogs() {
                 <img src={filterIcon} alt='' />
                 Filters
               </button>
-              {showFilter && <TagFilter selected={tags} onChange={setTags} />}
+              {showFilter && (
+                <TagFilter
+                  selected={tags}
+                  onChange={(list) => {
+                    setTags(list);
+                    setPageNr(1);
+                  }}
+                />
+              )}
             </div>
 
             {error && <p className='error'>{error}</p>}
 
             <div className='cards-wrapper'>
-              {shown.map((vlog) => (
+              {visible.map((vlog) => (
                 <VlogCard key={vlog.id} vlog={vlog} onOpen={openVlog} onLike={handleLike} />
               ))}
             </div>
             {shown.length === 0 && <p className='empty'>No vlogs found.</p>}
+
+            {pages > 1 && (
+              <div className='pager-wrapper'>
+                <button className='btn-gray' disabled={pageNr === 1} onClick={() => setPageNr(pageNr - 1)}>
+                  Prev
+                </button>
+                <span>
+                  {pageNr} / {pages}
+                </span>
+                <button className='btn-gray' disabled={pageNr === pages} onClick={() => setPageNr(pageNr + 1)}>
+                  Next
+                </button>
+              </div>
+            )}
           </section>
 
           <aside className='panel-container panel-top'>

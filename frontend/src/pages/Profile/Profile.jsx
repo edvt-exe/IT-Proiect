@@ -1,13 +1,78 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import './Profile.css';
+import Background from '../../components/Background/Background.jsx';
+import TagFilter from '../../components/TagFilter/TagFilter.jsx';
+import filterIcon from '../../assets/filter.svg';
+import { api, BASE } from '../../api.js';
 import { useAuth } from '../../AuthContext.jsx';
 
 export default function Profile() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const [vlogs, setVlogs] = useState([]);
+  const [tags, setTags] = useState([]);
+  const [showFilter, setShowFilter] = useState(false);
+  const [error, setError] = useState('');
+
+  function loadVlogs() {
+    api('/vlogs/mine')
+      .then((data) => setVlogs(data.vlogs))
+      .catch((err) => setError(err.message));
+  }
+
+  useEffect(() => {
+    loadVlogs();
+  }, []);
+
+  const shown = tags.length > 0 ? vlogs.filter((v) => v.tags.some((t) => tags.includes(t))) : vlogs;
 
   return (
-    <div style={{ padding: 40 }}>
-      <h1>{user.name}</h1>
-      <p>{user.email}</p>
-      <p>{user.phone}</p>
+    <div className='page-container'>
+      <Background />
+
+      <div className='profile-wrapper'>
+        <div className='profile-container'>
+          <div className='profile-head'>
+            <div className='profile-avatar'></div>
+            <div>
+              <h1>{user.name}</h1>
+              <p>{user.email}</p>
+              <p>{user.phone}</p>
+            </div>
+          </div>
+
+          <div className='toolbar-wrapper'>
+            <button className='btn-gray' onClick={() => navigate('/post')}>
+              Create Post
+            </button>
+            <h2>My Vlogs</h2>
+            <div className='filter-wrapper'>
+              <button className='btn-gray' onClick={() => setShowFilter(!showFilter)}>
+                <img src={filterIcon} alt='' />
+                Filters
+              </button>
+              {showFilter && <TagFilter selected={tags} onChange={setTags} />}
+            </div>
+          </div>
+
+          {error && <p className='error'>{error}</p>}
+
+          <div className='grid-wrapper'>
+            {shown.map((vlog) => (
+              <div className='my-vlog' key={vlog.id}>
+                <div className='my-thumb'>{vlog.image && <img src={BASE + vlog.image} alt={vlog.title} />}</div>
+                <div className='my-row'>
+                  <h3>{vlog.title}</h3>
+                </div>
+                <p>{vlog.views} views</p>
+              </div>
+            ))}
+          </div>
+
+          {shown.length === 0 && <p className='empty'>No vlogs found.</p>}
+        </div>
+      </div>
     </div>
   );
 }

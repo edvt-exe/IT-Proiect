@@ -6,6 +6,7 @@
     --shadow: #021b2c;
     --dark: #322e33;
     --gray: #d9d9d9;
+    --gray-btn: #4d4d4d;
 }
 
 * {
@@ -63,4 +64,18 @@ button {
     color: var(--white);
     font-weight: 600;
     text-align: center;
+}
+
+.btn-gray {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--gray-btn);
+  color: var(--white);
+  border: none;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }

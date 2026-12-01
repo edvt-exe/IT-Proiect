@@ -72,3 +72,15 @@
 .cards-wrapper.one {
   grid-template-columns: 1fr;
 }
+
+.filter-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.filter-wrapper img {
+  width: 24px;
+  height: 24px;
+}

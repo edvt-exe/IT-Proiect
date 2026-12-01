@@ -6,6 +6,7 @@ import TagFilter from '../../components/TagFilter/TagFilter.jsx';
 import filterIcon from '../../assets/filter.svg';
 import { api, BASE } from '../../api.js';
 import { useAuth } from '../../AuthContext.jsx';
+import EditVlogPopup from '../../components/EditVlogPopup/EditVlogPopup.jsx';
 
 export default function Profile() {
   const { user } = useAuth();
@@ -14,6 +15,7 @@ export default function Profile() {
   const [tags, setTags] = useState([]);
   const [showFilter, setShowFilter] = useState(false);
   const [error, setError] = useState('');
+  const [editing, setEditing] = useState(null);
 
   function loadVlogs() {
     api('/vlogs/mine')
@@ -64,6 +66,7 @@ export default function Profile() {
                 <div className='my-thumb'>{vlog.image && <img src={BASE + vlog.image} alt={vlog.title} />}</div>
                 <div className='my-row'>
                   <h3>{vlog.title}</h3>
+                  <button onClick={() => setEditing(vlog)}>...</button>
                 </div>
                 <p>{vlog.views} views</p>
               </div>
@@ -73,6 +76,7 @@ export default function Profile() {
           {shown.length === 0 && <p className='empty'>No vlogs found.</p>}
         </div>
       </div>
+      {editing && <EditVlogPopup vlog={editing} onClose={() => setEditing(null)} onChanged={loadVlogs} />}
     </div>
   );
 }

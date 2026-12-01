@@ -3,7 +3,7 @@ import { BASE } from '../../api.js';
 import likeOff from '../../assets/like.svg';
 import likeOn from '../../assets/like.svg';
 
-export default function VlogCard({ vlog, onOpen, onLike }) {
+export default function VlogCard({ vlog, onOpen, onLike, canDelete, onDelete }) {
   return (
     <div className='vcard-container'>
       <div className='vcard-thumb' onClick={() => onOpen(vlog)}>
@@ -27,6 +27,11 @@ export default function VlogCard({ vlog, onOpen, onLike }) {
           <span key={tag}>{tag}</span>
         ))}
       </div>
+      {canDelete && (
+        <button className='vcard-delete' onClick={() => onDelete(vlog)}>
+          Delete
+        </button>
+      )}
     </div>
   );
 }

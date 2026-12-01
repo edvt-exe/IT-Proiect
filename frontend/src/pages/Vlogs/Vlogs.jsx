@@ -59,10 +59,23 @@ export default function Vlogs() {
     }
   }
 
+  async function handleDelete(vlog) {
+    if (!window.confirm('Are you sure you want to delete this vlog?')) return;
+
+    try {
+      await api('/vlogs/' + vlog.id, 'DELETE');
+      setVlogs(vlogs.filter((v) => v.id !== vlog.id));
+      loadTop();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   const shown = vlogs.filter((v) => v.title.toLowerCase().includes(search.toLowerCase()));
   const perPage = 6;
   const pages = Math.ceil(shown.length / perPage);
   const visible = shown.slice((pageNr - 1) * perPage, pageNr * perPage);
+  const isAdmin = user && user.role === 'admin';
 
   return (
     <div className='page-container'>
@@ -105,7 +118,14 @@ export default function Vlogs() {
 
             <div className='cards-wrapper'>
               {visible.map((vlog) => (
-                <VlogCard key={vlog.id} vlog={vlog} onOpen={openVlog} onLike={handleLike} />
+                <VlogCard
+                  key={vlog.id}
+                  vlog={vlog}
+                  onOpen={openVlog}
+                  onLike={handleLike}
+                  canDelete={isAdmin}
+                  onDelete={handleDelete}
+                />
               ))}
             </div>
             {shown.length === 0 && <p className='empty'>No vlogs found.</p>}

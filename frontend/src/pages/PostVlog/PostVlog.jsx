@@ -42,7 +42,7 @@ export default function PostVlog() {
               </button>
             </div>
 
-                        <div className='post-fields'>
+            <div className='post-fields'>
               <label className='post-field'>
                 <span>Video name:</span>
                 <input value={title} onChange={(e) => setTitle(e.target.value)} />

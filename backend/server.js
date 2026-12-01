@@ -215,6 +215,51 @@ app.post('/api/vlogs/:id/like', async (req, res) => {
   res.json({ liked: !liked, likes: vlog.likes.length });
 });
 
+app.put('/api/vlogs/:id', async (req, res) => {
+  const user = await getUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'you must be logged in' });
+  }
+
+  const vlog = await vlogModel.findById(req.params.id);
+  if (!vlog) {
+    return res.status(404).json({ error: 'the vlog does not exist' });
+  }
+  if (vlog.userId !== user.id) {
+    return res.status(403).json({ error: 'this is not your vlog' });
+  }
+
+  const { title, description, tags } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: 'the title is required' });
+  }
+
+  vlog.title = title;
+  vlog.description = description || '';
+  vlog.tags = makeTags(tags);
+  await vlog.save();
+
+  res.json({ message: 'vlog saved' });
+});
+
+app.delete('/api/vlogs/:id', async (req, res) => {
+  const user = await getUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'you must be logged in' });
+  }
+
+  const vlog = await vlogModel.findById(req.params.id);
+  if (!vlog) {
+    return res.status(404).json({ error: 'the vlog does not exist' });
+  }
+  if (vlog.userId !== user.id && user.role !== 'admin') {
+    return res.status(403).json({ error: 'you are not allowed to delete this vlog' });
+  }
+
+  await vlog.deleteOne();
+  res.json({ message: 'vlog deleted' });
+});
+
 app.get('/api/tags', async (req, res) => {
   const search = (req.query.search || '').toLowerCase();
 

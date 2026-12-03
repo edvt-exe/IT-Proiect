@@ -2,15 +2,19 @@
     display: flex;
     align-items: center;
     flex-direction: column;
-    padding: 24px 20px 30px;
+    padding: 24px 20px 16.3px;
 }
 
 .social-wrapper {
     display: flex;
-    gap: 66px;
+    align-items: center;
+    justify-content: center;
+    gap: 80.92px;
+    height: 75.7px;
 }
 
 .social-wrapper img {
-    width: 60px;
-    height: 60px;
+    width: 70.5px;
+    height: 70.5px;
+    object-fit: contain;
 }

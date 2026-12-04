@@ -85,3 +85,127 @@
   border: none;
   border-radius: 8px;
 }
+
+.tags-label {
+  align-self: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 1200px) {
+  .vcard-thumb {
+    height: auto;
+    aspect-ratio: 446 / 245;
+    border-radius: 25px;
+  }
+  .vcard-row {
+    min-height: 0;
+    margin-top: 20px;
+    padding-left: 16px;
+  }
+  .vcard-title {
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .vcard-like {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .vcard-like img {
+    width: 26px;
+    height: 26px;
+  }
+  .vcard-views {
+    margin-top: 5px;
+    padding-left: 16px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tags-wrapper {
+    align-items: center;
+    gap: 11px;
+    height: 19px;
+    margin-top: 18px;
+    padding-left: 16px;
+  }
+  .tags-wrapper span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 19px;
+    padding: 0;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.25);
+    font-weight: 600;
+  }
+  .panel-top .vcard-thumb {
+    aspect-ratio: 432.2 / 249.1;
+  }
+  .panel-top .vcard-row {
+    margin-top: 13px;
+  }
+  .panel-top .vcard-title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .panel-top .vcard-like img {
+    width: 21.4px;
+    height: 21.4px;
+  }
+  .panel-top .vcard-views {
+    margin-top: 7px;
+    font-size: 13px;
+  }
+  .panel-top .tags-wrapper {
+    gap: 14.8px;
+    height: 15.8px;
+    margin-top: 14px;
+  }
+  .panel-top .tags-label {
+    margin-right: -8px;
+  }
+  .panel-top .tags-wrapper span {
+    width: 75.7px;
+    height: 15.8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .vcard-thumb {
+    aspect-ratio: 336.2 / 193.8;
+  }
+  .panel-top .vcard-thumb {
+    aspect-ratio: 336.2 / 193.8;
+  }
+  .vcard-row,
+  .panel-top .vcard-row {
+    margin-top: 10px;
+    padding-left: 12px;
+  }
+  .vcard-title {
+    font-size: 12px;
+  }
+  .panel-top .vcard-title {
+    font-size: 10px;
+  }
+  .vcard-like {
+    font-size: 14px;
+  }
+  .vcard-like img {
+    width: 19px;
+    height: 19px;
+  }
+  .panel-top .vcard-like img {
+    width: 16px;
+    height: 16px;
+  }
+  .vcard-views,
+  .panel-top .vcard-views {
+    margin-top: 4px;
+    padding-left: 12px;
+    font-size: 12px;
+  }
+  .tags-wrapper {
+    display: none;
+  }
+}

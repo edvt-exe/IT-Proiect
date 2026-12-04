@@ -109,3 +109,132 @@
   width: 24px;
   height: 24px;
 }
+
+@media (max-width: 1200px) {
+  .search-wrapper {
+    width: min(753.5px, 90%);
+    margin-top: 65px;
+  }
+  .search-wrapper input {
+    border-color: #3f3f3f;
+    border-radius: 33px;
+  }
+  .layout-wrapper {
+    grid-template-columns: 510fr 476fr;
+    gap: 6.02vw;
+    width: 89.58%;
+    margin: 64px 0 80px 5%;
+  }
+  .panel-container {
+    position: relative;
+    padding: 44px 32px 40px;
+    border-radius: 38px;
+  }
+  .panel-top {
+    padding-left: 22px;
+    padding-right: 22px;
+    background: #08446e;
+  }
+  .panel-title {
+    margin-bottom: 0;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .filter-wrapper {
+    height: 40px;
+    margin-bottom: 13px;
+  }
+  .panel-top .cards-wrapper {
+    margin-top: 49px;
+    gap: 77px;
+  }
+  .cards-wrapper,
+  .cards-wrapper.one {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+}
+
+@media (max-width: 700px) {
+  .search-wrapper {
+    width: 77.73%;
+    margin: 41px auto 0;
+  }
+  .search-wrapper input {
+    height: 45px;
+    padding: 0 56px 0 26px;
+    border-radius: 23px;
+    font-size: 20px;
+  }
+  .search-wrapper img {
+    top: 10px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+  }
+  .layout-wrapper {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    width: 96.14%;
+    margin: 36px 0 40px 1.82%;
+  }
+  .panel-top {
+    order: -1;
+  }
+  .panel-container,
+  .panel-top {
+    padding: 20px 42px 20px;
+    border-radius: 38px;
+  }
+  .panel-title {
+    font-size: 32px;
+  }
+  .filter-wrapper {
+    height: 26px;
+    margin-bottom: 0;
+  }
+  .filter-wrapper .btn-gray {
+    padding: 3px 10px;
+    font-size: 12px;
+  }
+  .panel-top .cards-wrapper {
+    margin-top: 26px;
+  }
+  .pager-wrapper,
+  .arrows-wrapper {
+    position: absolute;
+    left: 18px;
+    right: 6px;
+    top: 173px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    pointer-events: none;
+  }
+  .arrows-wrapper {
+    top: 160px;
+  }
+  .pager-wrapper span {
+    display: none;
+  }
+  .pager-wrapper button,
+  .arrows-wrapper button {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-left: 2px solid var(--white);
+    border-bottom: 2px solid var(--white);
+    font-size: 0;
+    pointer-events: auto;
+  }
+  .pager-wrapper button:first-child,
+  .arrows-wrapper button:first-child {
+    transform: rotate(45deg);
+  }
+  .pager-wrapper button:last-child,
+  .arrows-wrapper button:last-child {
+    transform: rotate(-135deg);
+  }
+}

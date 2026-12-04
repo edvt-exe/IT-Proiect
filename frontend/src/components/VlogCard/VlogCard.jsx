@@ -23,6 +23,7 @@ export default function VlogCard({ vlog, onOpen, onLike, canDelete, onDelete }) 
       <p className='vcard-views'>{vlog.views} views</p>
 
       <div className='tags-wrapper'>
+        <b className='tags-label'>Tags:</b>
         {vlog.tags.map((tag) => (
           <span key={tag}>{tag}</span>
         ))}

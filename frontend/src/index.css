@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Montserrat+Alternates:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Montserrat+Alternates:wght@700&family=Mulish:wght@500&display=swap");
 
 :root {
     --blue: #2B4ED6;
@@ -24,6 +24,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .container {
@@ -78,4 +79,10 @@ button {
   font-size: 24px;
   font-weight: 600;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 700px) {
+  .page-container {
+    min-height: calc(100vh - 75px);
+  }
 }

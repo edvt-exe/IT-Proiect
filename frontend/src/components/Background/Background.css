@@ -38,3 +38,44 @@
   top: 75px;
   width: 26.4vw;
 }
+
+@media (max-width: 1200px) {
+  .background-turtle,
+  .vlogs .background-turtle,
+  .post .background-turtle {
+    left: 4.49vw;
+    top: 13.64vw;
+    width: 28.05vw;
+  }
+  .background-stick {
+    right: -10.25vw;
+    top: 22.03vw;
+    width: 41.02vw;
+  }
+  .background-characters {
+    left: -26.86vw;
+    top: 56.1vw;
+    bottom: auto;
+    width: 101.1vw;
+  }
+}
+
+@media (max-width: 700px) {
+  .background-turtle,
+  .vlogs .background-turtle,
+  .post .background-turtle {
+    left: -0.45vw;
+    top: 5.68vw;
+    width: 44.77vw;
+  }
+  .background-stick {
+    right: -29.48vw;
+    top: 49.32vw;
+    width: 65.16vw;
+  }
+  .background-characters {
+    left: -49.09vw;
+    top: 153.86vw;
+    width: 172.05vw;
+  }
+}

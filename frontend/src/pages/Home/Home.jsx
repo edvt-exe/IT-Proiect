@@ -5,6 +5,8 @@ import characters from '../../assets/characters.svg';
 import logoIt from '../../assets/logo-it.svg';
 import logoBig from '../../assets/logo-big.svg';
 import frame from '../../assets/frame.svg';
+import frameMid from '../../assets/frame-mid.svg';
+import frameMobile from '../../assets/frame-mobile.svg';
 import Footer from '../../components/Footer/Footer.jsx';
 import { useAuth } from '../../AuthContext.jsx';
 
@@ -14,12 +16,14 @@ export default function Home() {
   return (
     <div className='home-container'>
       <section className='hero-wrapper'>
-        <img className='hero-frame' src={frame} alt='' />
         <img className='hero-turtle' src={turtle} alt='' />
         <img className='hero-logo' src={logoIt} alt='Vlog IT' />
         <img className='hero-text' src={logoBig} alt='VLOGS' />
         <img className='hero-stick' src={stick} alt='' />
         <img className='hero-characters' src={characters} alt='' />
+        <img className='hero-frame-desktop' src={frame} alt='' />
+        <img className='hero-frame-mid' src={frameMid} alt='' />
+        <img className='hero-frame-mobile' src={frameMobile} alt='' />
       </section>
 
       <section className='band-wrapper'>
@@ -32,10 +36,9 @@ export default function Home() {
         <div className='bottom-frame'>
           <img src={characters} alt='' />
         </div>
-        <div className='bottom-footer'>
-          <Footer />
-        </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

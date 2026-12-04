@@ -146,3 +146,18 @@
   border-radius: 20px;
   font-size: 20px;
 }
+
+@media (max-width: 1200px) {
+  .popup-container {
+    width: min(1134px, 96%);
+    padding: 36px 36px 30px;
+    border-radius: 38px;
+  }
+}
+
+@media (max-width: 700px) {
+  .popup-container {
+    width: 92%;
+    padding: 27px 37px 24px;
+  }
+}

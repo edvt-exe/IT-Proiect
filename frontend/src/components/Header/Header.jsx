@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import './Header.css';
 import logo from '../../assets/logo.svg';
@@ -6,6 +7,7 @@ import { useAuth } from '../../AuthContext.jsx';
 export default function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
 
   function handleLogout() {
     logout();
@@ -19,7 +21,13 @@ export default function Header() {
         <img className='brand-logo' src={logo} alt='Vlog IT' />
       </Link>
 
-      <nav className='nav'>
+      <button className='burger' onClick={() => setOpen(!open)}>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav className={open ? 'nav open' : 'nav'} onClick={() => setOpen(false)}>
         <NavLink to='/vlogs'>Search</NavLink>
         {user ? (
           <>

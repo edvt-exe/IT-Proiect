@@ -18,3 +18,17 @@
     height: 70.5px;
     object-fit: contain;
 }
+
+@media (max-width: 700px) {
+  .footer {
+    padding: 16px 20px 8.3px;
+  }
+  .social-wrapper {
+    gap: 10.14vw;
+    height: 9.48vw;
+  }
+  .social-wrapper img {
+    width: 9.48vw;
+    height: 9.48vw;
+  }
+}

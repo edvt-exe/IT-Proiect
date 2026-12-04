@@ -80,3 +80,23 @@
         margin-bottom: 40px;
     }
 }
+
+@media (max-width: 700px) {
+  .auth-wrapper {
+    padding: 40px 12px 30px;
+  }
+  .auth-container {
+    padding: 36px 18px 40px;
+    border-radius: 25px;
+  }
+  .auth-title {
+    font-size: 24px;
+  }
+  .auth-form {
+    padding: 0 12px;
+  }
+  .btn-dark {
+    height: 56px;
+    font-size: 24px;
+  }
+}

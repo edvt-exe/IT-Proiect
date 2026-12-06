@@ -31,7 +31,7 @@ export default function Header() {
         <NavLink to='/vlogs'>Search</NavLink>
         {user ? (
           <>
-            <NavLink to='/profile'>Profile</NavLink>
+            <NavLink to='/profile'>Profil</NavLink>
             <button onClick={handleLogout}>Logout</button>
           </>
         ) : (

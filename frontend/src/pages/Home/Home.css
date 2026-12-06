@@ -4,7 +4,7 @@
 
 .hero-wrapper {
   position: relative;
-  height: 52.5vw;
+  height: 52.14vw;
   overflow: hidden;
 }
 
@@ -20,35 +20,35 @@
 }
 
 .hero-turtle {
-  left: 8.75vw;
-  top: 3.4vw;
-  width: 26.25vw;
+  left: 9.06vw;
+  top: 3.44vw;
+  width: 26.15vw;
 }
 
 .hero-logo {
-  left: 50%;
+  left: calc(50% - 4px);
   top: 10.8vw;
-  width: 13vw;
+  width: 13.1vw;
   transform: translateX(-50%);
 }
 
 .hero-text {
   left: 50%;
-  top: 28.4vw;
+  top: 28.22vw;
   width: 22.4vw;
   transform: translateX(-50%);
 }
 
 .hero-stick {
-  right: 0;
-  top: 4.4vw;
+  right: -0.16vw;
+  top: 3.26vw;
   width: 36.7vw;
   mix-blend-mode: multiply;
 }
 
 .hero-characters {
-  left: 1vw;
-  bottom: -2.9vw;
+  left: 0;
+  bottom: 0.94vw;
   width: 67.24vw;
   mix-blend-mode: multiply;
 }
@@ -77,17 +77,17 @@
 }
 
 .bottom-stick {
-  left: 10.4vw;
-  top: 11vw;
-  width: 30.8vw;
+  left: 10.52vw;
+  top: 4.1vw;
+  width: 31.8vw;
   transform: scaleX(-1);
   mix-blend-mode: multiply;
 }
 
 .bottom-turtle {
-  left: 46.8vw;
-  top: 2vw;
-  width: 26.1vw;
+  left: 46.64vw;
+  top: 1.95vw;
+  width: 26.15vw;
 }
 
 .home-container .footer {
@@ -97,19 +97,18 @@
 
 .bottom-frame {
   position: absolute;
-  left: 52.45vw;
-  top: calc(100% + 116px - 1.58vw);
-  width: 75vw;
-  height: 40.07vw;
-  overflow: hidden;
-  transform: rotate(-22.35deg);
+  left: 63.85vw;
+  top: 38.4vw;
+  width: 67.24vw;
+  height: 20.68vw;
+  transform: rotate(-27.45deg);
   transform-origin: 0 0;
 }
 
 .bottom-frame img {
-  left: 12vw;
-  top: -2.6vw;
-  width: 65vw;
+  left: 0;
+  top: 0;
+  width: 67.24vw;
   mix-blend-mode: multiply;
 }
 
@@ -179,6 +178,8 @@
     width: 42.54vw;
   }
   .bottom-frame {
+    overflow: hidden;
+    transform: rotate(-22.35deg);
     left: 48.39vw;
     top: calc(100% + 9.83vw);
     width: 87.32vw;
@@ -261,5 +262,23 @@
     width: 80vw;
     transform: rotate(-12deg);
 
+  }
+}
+
+@media (min-width: 1201px) {
+  .hero-turtle,
+  .bottom-turtle {
+    background: #FAFBFB;
+  }
+  .band-wrapper {
+    align-items: flex-start;
+    height: 182px;
+    padding: 28px 5% 0;
+  }
+  .band-wrapper h2 {
+    max-width: 1316px;
+    font-weight: 600;
+    font-size: 48px;
+    line-height: normal;
   }
 }

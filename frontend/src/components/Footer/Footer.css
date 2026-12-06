@@ -32,3 +32,17 @@
     height: 9.48vw;
   }
 }
+
+@media (min-width: 1201px) {
+  .footer {
+    padding: 17px 20px 31.2px;
+  }
+  .social-wrapper {
+    gap: 64.5px;
+    height: 63.8px;
+  }
+  .social-wrapper img {
+    width: 63.8px;
+    height: 63.8px;
+  }
+}

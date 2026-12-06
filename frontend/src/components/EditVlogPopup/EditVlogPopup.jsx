@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Popup from '../Popup/Popup.jsx';
 import { api } from '../../api.js';
+import playIcon from '../../assets/play.svg';
+import './EditVlogPopup.css';
 
 export default function EditVlogPopup({ vlog, onClose, onChanged }) {
   const [title, setTitle] = useState(vlog.title);
@@ -32,7 +34,10 @@ export default function EditVlogPopup({ vlog, onClose, onChanged }) {
   }
 
   return (
-    <Popup title='Edit vlog' onClose={onClose}>
+    <Popup title='Edit vlog' className='edit-popup' onClose={onClose}>
+      <div className='edit-media'>
+        <img src={playIcon} alt='' />
+      </div>
       <form className='popup-form' onSubmit={handleSave}>
         <label className='post-field'>
           <span>Video name:</span>
@@ -54,7 +59,7 @@ export default function EditVlogPopup({ vlog, onClose, onChanged }) {
             Save
           </button>
           <button className='btn-dark' type='button' onClick={handleDelete}>
-            Delete
+            Delete video
           </button>
         </div>
       </form>

@@ -18,6 +18,13 @@
   font-size: 14px;
 }
 
+.vm-ago,
+.vm-comments,
+.vm-leave,
+.vm-line {
+  display: none;
+}
+
 .vm-text {
   margin: 16px 0;
   overflow-wrap: anywhere;
@@ -36,5 +43,165 @@
   }
   .vm-title {
     font-size: 14px;
+  }
+}
+
+.vm-play,
+.vm-like,
+.vm-empty {
+  display: none;
+}
+
+.vlog-popup .tags-label {
+  display: none;
+}
+
+@media (min-width: 1201px) {
+  .popup-container.vlog-popup {
+    left: calc(50% - 851px);
+    top: 115px;
+    transform: scale(var(--popup-scale, 1));
+    transform-origin: top center;
+    width: 1622px;
+    height: 905px;
+    border-radius: 66px;
+    box-shadow: 0 0 50px 8px rgba(0, 0, 0, 0.75);
+  }
+  .vlog-popup .popup-close {
+    top: 32px;
+    right: 35px;
+  }
+  .vlog-popup .vm-media {
+    position: absolute;
+    left: 93px;
+    top: 28px;
+    width: 1436px;
+    height: 600px;
+    max-height: none;
+    border-radius: 25px;
+  }
+  .vlog-popup .vm-empty {
+    display: block;
+    background: #d9d9d9;
+  }
+  .vlog-popup .vm-play {
+    display: block;
+    position: absolute;
+    left: 729px;
+    top: 246px;
+    width: 164px;
+    height: 164px;
+  }
+  .vlog-popup .vm-title {
+    position: absolute;
+    left: 102px;
+    top: 643px;
+    margin: 0;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .vlog-popup .vm-like {
+    position: absolute;
+    left: 1323px;
+    top: 643px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 62px;
+  }
+  .vlog-popup .vm-like img {
+    width: 62px;
+    height: 62px;
+  }
+  .vlog-popup .vm-meta {
+    position: absolute;
+    left: 100px;
+    top: 710px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 17px;
+  }
+  .vlog-popup .vm-likes-text,
+  .vlog-popup .vm-author {
+    display: none;
+  }
+  .vlog-popup .tags-wrapper {
+    position: absolute;
+    left: 300px;
+    top: 709px;
+    align-items: center;
+    gap: 20px;
+    height: 23px;
+    margin: 0;
+  }
+  .vlog-popup .tags-label {
+    display: block;
+    margin-right: -10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .vlog-popup .tags-wrapper span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 111px;
+    height: 23px;
+    padding: 0;
+    border-radius: 15px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.25);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+  }
+  .vlog-popup .vm-text {
+    position: absolute;
+    left: 102px;
+    top: 747px;
+    width: 909px;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 31px;
+  }
+  .vlog-popup .vm-ago,
+  .vlog-popup .vm-comments,
+  .vlog-popup .vm-leave,
+  .vlog-popup .vm-line {
+    display: block;
+    position: absolute;
+    margin: 0;
+  }
+  .vlog-popup .vm-ago {
+    left: 206px;
+    top: 710px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 17px;
+  }
+  .vlog-popup .vm-comments {
+    left: 100px;
+    top: 809px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+  }
+  .vlog-popup .vm-leave {
+    left: 100px;
+    top: 846px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  .vlog-popup .vm-line {
+    left: 97px;
+    top: 873px;
+    width: 953px;
+    height: 2px;
+    background: #ffffff;
   }
 }

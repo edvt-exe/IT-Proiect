@@ -79,3 +79,57 @@
     width: 172.05vw;
   }
 }
+
+@media (min-width: 1201px) {
+  .vlogs .background-turtle {
+    left: -22px;
+    top: 217px;
+    width: 26.15vw;
+    background: #FAFBFB;
+  }
+  .vlogs .background-stick {
+    right: -0.16vw;
+    top: 62.6px;
+    width: 36.7vw;
+  }
+}
+
+@media (min-width: 1201px) {
+    .background-turtle {
+        left: 9.06vw;
+        top: 3.44vw;
+        width: 26.15vw;
+        background: #FAFBFB;
+    }
+    .background-stick {
+        right: -0.16vw;
+        top: 3.26vw;
+        width: 36.7vw;
+    }
+    .background-characters {
+        left: 0;
+        top: 30.52vw;
+        bottom: auto;
+        width: 67.24vw;
+    }
+}
+
+@media (min-width: 1201px) {
+  .post .background-turtle {
+    left: 299px;
+    top: 77px;
+    width: 26.15vw;
+    background: #FAFBFB;
+  }
+  .post .background-stick {
+    right: -0.16vw;
+    top: 62.6px;
+    width: 36.7vw;
+  }
+  .post .background-characters {
+    left: -6px;
+    top: 588px;
+    bottom: auto;
+    width: 1323px;
+  }
+}

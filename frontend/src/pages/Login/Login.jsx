@@ -26,7 +26,7 @@ export default function Login() {
   }
 
   return (
-    <AuthCard title='Bine ai revenit influencer IT!'>
+    <AuthCard title='Bine ai revenit influencer IT!' className='login'>
       <form className='auth-form' onSubmit={handleSubmit}>
         <div className='fields-wrapper'>
           <Input icon={mailIcon} type='email' placeholder='E-mail' value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -41,9 +41,9 @@ export default function Login() {
       </form>
 
       <div className='links-wrapper'>
-        <Link to='/forgot-password'>Forgot password?</Link>
+        <Link to='/forgot-password'>Forgot password</Link>
         <p>
-          No account yet? Press here to{' '}
+          No account? Press here to{' '}
           <Link className='soft' to='/register'>
             sign up
           </Link>

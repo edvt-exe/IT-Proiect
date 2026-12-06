@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './PostVlog.css';
 import Background from '../../components/Background/Background.jsx';
 import { api } from '../../api.js';
+import clipIcon from '../../assets/clip.svg';
 
 export default function PostVlog() {
   const navigate = useNavigate();
@@ -38,6 +39,7 @@ export default function PostVlog() {
           <form className='post-form' onSubmit={handleSubmit}>
             <div className='post-media'>
               <button className='pill-btn' type='button'>
+                <img className='pill-icon' src={clipIcon} alt='' />
                 Upload video
               </button>
             </div>

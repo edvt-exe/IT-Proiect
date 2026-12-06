@@ -2,12 +2,14 @@ import './VlogCard.css';
 import { BASE } from '../../api.js';
 import likeOff from '../../assets/like.svg';
 import likeOn from '../../assets/like.svg';
+import playIcon from '../../assets/play.svg';
 
 export default function VlogCard({ vlog, onOpen, onLike, canDelete, onDelete }) {
   return (
     <div className='vcard-container'>
       <div className='vcard-thumb' onClick={() => onOpen(vlog)}>
         {vlog.image && <img src={BASE + vlog.image} alt={vlog.title} />}
+        <img className='vcard-play' src={playIcon} alt='' />
       </div>
 
       <div className='vcard-row'>

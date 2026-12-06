@@ -1,0 +1,103 @@
+.pill-icon {
+  display: none;
+}
+
+@media (min-width: 1201px) {
+  .popup-container.post-popup {
+    position: fixed;
+    left: calc(50% - 592px);
+    top: calc(50% - 319px);
+    width: 1184px;
+    height: 639px;
+    max-height: none;
+    overflow: visible;
+    padding: 33px 38px 33px 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.25);
+    transform: scale(var(--popup-scale, 1));
+    transform-origin: center;
+  }
+  .popup-container.post-popup .popup-close {
+    top: 33px;
+    right: 37px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: #000000;
+    font-size: 0;
+    cursor: pointer;
+  }
+  .popup-container.post-popup .popup-close::before,
+  .popup-container.post-popup .popup-close::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 15px;
+    width: 38px;
+    height: 2px;
+    background: #000000;
+    transform: rotate(45deg);
+  }
+  .popup-container.post-popup .popup-close::after {
+    transform: rotate(-45deg);
+  }
+  .post-popup .post-form {
+    grid-template-columns: 525px 516px;
+    gap: 85px;
+  }
+  .post-popup .post-media {
+    min-height: 0;
+    height: 573px;
+    border-radius: 25px;
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.25);
+  }
+  .post-popup .post-fields {
+    justify-content: flex-start;
+    gap: 0;
+    padding-right: 0;
+  }
+  .post-popup .post-field {
+    align-items: flex-end;
+    padding: 0 14px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    font-size: 29px;
+    font-weight: 500;
+    line-height: normal;
+  }
+  .post-popup .post-field:nth-of-type(1) {
+    height: 88px;
+  }
+  .post-popup .post-field:nth-of-type(2) {
+    height: 109px;
+  }
+  .post-popup .post-field:nth-of-type(3) {
+    height: 97px;
+  }
+  .post-popup .post-fields .btn-dark {
+    width: 392px;
+    height: 74px;
+    margin-top: 87px;
+    border-radius: 15px;
+    box-shadow: 4px 7px 10px rgba(0, 0, 0, 0.15);
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .post-popup .pill-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 232px;
+    height: 50px;
+    padding: 0;
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: 500;
+    transform: translateX(-9px);
+  }
+  .post-popup .pill-icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+}

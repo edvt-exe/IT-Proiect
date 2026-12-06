@@ -1,21 +1,23 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import './Profile.css';
 import Background from '../../components/Background/Background.jsx';
 import TagFilter from '../../components/TagFilter/TagFilter.jsx';
 import filterIcon from '../../assets/filter.svg';
+import playIcon from '../../assets/play.svg';
+import cameraIcon from '../../assets/camera-profile.svg';
 import { api, BASE } from '../../api.js';
 import { useAuth } from '../../AuthContext.jsx';
+import PostVlogPopup from '../../components/PostVlogPopup/PostVlogPopup.jsx';
 import EditVlogPopup from '../../components/EditVlogPopup/EditVlogPopup.jsx';
 
 export default function Profile() {
   const { user } = useAuth();
-  const navigate = useNavigate();
   const [vlogs, setVlogs] = useState([]);
   const [tags, setTags] = useState([]);
   const [showFilter, setShowFilter] = useState(false);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
+  const [showPost, setShowPost] = useState(false);
 
   function loadVlogs() {
     api('/vlogs/mine')
@@ -31,21 +33,29 @@ export default function Profile() {
 
   return (
     <div className='page-container'>
-      <Background />
+      <Background page={showPost ? 'post' : undefined} />
 
-      <div className='profile-wrapper'>
+      <div className={'profile-wrapper' + (showPost ? ' behind-post' : '')}>
         <div className='profile-container'>
           <div className='profile-head'>
-            <div className='profile-avatar'></div>
+            <div className='profile-avatar'>
+              <img className='avatar-camera' src={cameraIcon} alt='' />
+            </div>
             <div>
               <h1>{user.name}</h1>
               <p>{user.email}</p>
               <p>{user.phone}</p>
+              <div className='profile-sub'>
+                <p>Subscribers : {user.subscribers || 0}</p>
+                <button className='btn-gray' type='button'>
+                  Edit Profile
+                </button>
+              </div>
             </div>
           </div>
 
           <div className='toolbar-wrapper'>
-            <button className='btn-gray' onClick={() => navigate('/post')}>
+            <button className='btn-gray' onClick={() => setShowPost(true)}>
               Create Post
             </button>
             <h2>My Vlogs</h2>
@@ -63,12 +73,16 @@ export default function Profile() {
           <div className='grid-wrapper'>
             {shown.map((vlog) => (
               <div className='my-vlog' key={vlog.id}>
-                <div className='my-thumb'>{vlog.image && <img src={BASE + vlog.image} alt={vlog.title} />}</div>
+                <div className='my-thumb'>{vlog.image && <img src={BASE + vlog.image} alt={vlog.title} />}
+                  <img className='my-play' src={playIcon} alt='' />
+                </div>
                 <div className='my-row'>
                   <h3>{vlog.title}</h3>
                   <button onClick={() => setEditing(vlog)}>...</button>
                 </div>
-                <p>{vlog.views} views</p>
+                <p className='my-views'>
+                  {vlog.views}<span className='views-word'> views</span>
+                </p>
               </div>
             ))}
           </div>
@@ -76,6 +90,7 @@ export default function Profile() {
           {shown.length === 0 && <p className='empty'>No vlogs found.</p>}
         </div>
       </div>
+      {showPost && <PostVlogPopup onClose={() => setShowPost(false)} onChanged={loadVlogs} />}
       {editing && <EditVlogPopup vlog={editing} onClose={() => setEditing(null)} onChanged={loadVlogs} />}
     </div>
   );

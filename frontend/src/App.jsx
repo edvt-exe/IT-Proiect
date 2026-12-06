@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -8,7 +8,6 @@ import Login from './pages/Login/Login.jsx';
 import Register from './components/Register/Register.jsx';
 import ForgotPassword from './components/ForgotPassword/ForgotPassword.jsx';
 import Profile from './pages/Profile/Profile.jsx';
-import PostVlog from './pages/PostVlog/PostVlog.jsx';
 
 function Layout() {
   const location = useLocation();
@@ -16,8 +15,7 @@ function Layout() {
     location.pathname === '/' ||
     location.pathname === '/login' ||
     location.pathname === '/register' ||
-    location.pathname === '/forgot-password' ||
-    location.pathname === '/post';
+    location.pathname === '/forgot-password';
 
   return (
     <>
@@ -40,7 +38,7 @@ export default function App() {
         <Route path='/register' element={<Register />} />
         <Route path='/forgot-password' element={<ForgotPassword />} />
         <Route path='/profile' element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path='/post' element={<ProtectedRoute><PostVlog /></ProtectedRoute>} />
+        <Route path='/post' element={<Navigate to='/profile' />} />
       </Route>
     </Routes>
   );

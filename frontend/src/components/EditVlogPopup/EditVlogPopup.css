@@ -1,0 +1,93 @@
+.edit-media {
+  display: none;
+}
+
+@media (min-width: 1201px) {
+  .popup-container.edit-popup {
+    left: calc(50% - 576px);
+    top: calc(50% - 203px);
+    width: 1184px;
+    height: 506px;
+    border-radius: 25px;
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.25);
+  }
+  .edit-popup .popup-close {
+    top: 38px;
+    right: 18px;
+  }
+  .edit-popup .popup-title {
+    display: none;
+  }
+  .edit-media {
+    display: block;
+    position: absolute;
+    left: 20px;
+    top: 31px;
+    width: 525px;
+    height: 302px;
+    background: #4469ff;
+    border-radius: 25px;
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.25);
+  }
+  .edit-media img {
+    position: absolute;
+    left: 236px;
+    top: 126px;
+    width: 50px;
+    height: 50px;
+  }
+  .edit-popup .post-field {
+    position: absolute;
+    left: 630px;
+    width: 516px;
+    align-items: flex-end;
+    gap: 26px;
+    margin: 0;
+    padding: 0 15px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    font-size: 29px;
+    font-weight: 500;
+    line-height: normal;
+  }
+  .edit-popup .post-field span {
+    flex: none;
+  }
+  .edit-popup .post-field input {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .edit-popup .post-field:nth-of-type(1) {
+    top: 31px;
+    height: 83px;
+  }
+  .edit-popup .post-field:nth-of-type(2) {
+    top: 115px;
+    height: 103px;
+  }
+  .edit-popup .post-field:nth-of-type(3) {
+    top: 218px;
+    height: 92px;
+  }
+  .edit-popup .error {
+    position: absolute;
+    left: 630px;
+    top: 322px;
+  }
+  .edit-popup .buttons-wrapper {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 381px;
+    gap: 30px;
+    margin: 0;
+  }
+  .edit-popup .buttons-wrapper .btn-dark {
+    width: 392px;
+    height: 70px;
+    border-radius: 15px;
+    box-shadow: 4px 7px 10px rgba(0, 0, 0, 0.15);
+    font-size: 32px;
+    font-weight: 700;
+  }
+}

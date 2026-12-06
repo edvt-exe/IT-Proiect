@@ -27,7 +27,7 @@ export default function Home() {
       </section>
 
       <section className='band-wrapper'>
-        <h2>{user ? 'Ai intrat in cont! Hatz cu vlog' : 'Bine ai venit la platforma de vloguri a departamentului de IT!'}</h2>
+        <h2>{user ? 'Ai intrat în cont! Hatz cu vlog' : 'Bine ai venit la platforma de vloguri a departamentului de IT!'}</h2>
       </section>
 
       <section className='bottom-wrapper'>

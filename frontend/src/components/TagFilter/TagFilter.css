@@ -73,3 +73,27 @@
   font-weight: 600;
   text-decoration: underline;
 }
+
+@media (min-width: 1201px) {
+  .tagfilter-container {
+    top: -3px;
+    right: -3px;
+    width: 294px;
+    min-height: 133px;
+    padding: 18px 29px 20px;
+    background: #688fd0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tagfilter-container h3 {
+    font-size: 20px;
+    line-height: 20px;
+  }
+  .tagfilter-container input {
+    height: 35px;
+    margin-top: 23px;
+    border-radius: 18px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}

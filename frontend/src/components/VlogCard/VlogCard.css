@@ -145,6 +145,7 @@
     margin-top: 13px;
   }
   .panel-top .vcard-title {
+    max-width: 390px;
     font-size: 20px;
     font-weight: 600;
   }
@@ -207,5 +208,105 @@
   }
   .tags-wrapper {
     display: none;
+  }
+}
+
+.vcard-thumb .vcard-play {
+  display: none;
+}
+
+@media (min-width: 1201px) {
+  .vcard-thumb {
+    position: relative;
+    height: 272px;
+    border-radius: 25px;
+  }
+  .vcard-thumb:empty,
+  .vcard-thumb.empty {
+    border: 2px solid #3d3d3d;
+    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.25);
+  }
+  .vcard-thumb .vcard-play {
+    display: block;
+    position: absolute;
+    left: calc(50% - 22px);
+    top: calc(50% - 31px);
+    width: 67px;
+    height: 67px;
+  }
+  .vcard-row {
+    align-items: flex-start;
+    gap: 0;
+    min-height: 78px;
+    margin-top: 24px;
+  }
+  .vcard-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 32px;
+    line-height: normal;
+  }
+  .vcard-like {
+    flex: none;
+    justify-content: flex-start;
+    gap: 5px;
+    width: 86px;
+    height: 39px;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .vcard-views {
+    margin-top: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tags-wrapper {
+    align-items: center;
+    gap: 11px;
+    height: 19.2px;
+    margin-top: 16px;
+  }
+  .tags-wrapper span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 19.2px;
+    padding: 0;
+    border-radius: 15px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.25);
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  .panel-top .vcard-thumb {
+    height: 302.5px;
+  }
+  .panel-top .vcard-row {
+    min-height: 0;
+    margin-top: 15px;
+    padding-left: 21px;
+  }
+  .panel-top .vcard-title {
+    max-width: 385px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .panel-top .vcard-like {
+    width: 81px;
+    height: 24px;
+  }
+  .panel-top .vcard-views {
+    margin-top: 12.5px;
+    padding-left: 18px;
+  }
+  .panel-top .tags-wrapper {
+    gap: 18px;
+    margin-top: 13px;
+    padding-left: 18px;
+  }
+  .panel-top .tags-label {
+    margin-right: -3px;
   }
 }

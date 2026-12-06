@@ -44,7 +44,7 @@ export default function Register() {
   }
 
   return (
-    <AuthCard title='Pregatit sa devii influencer IT?'>
+    <AuthCard title='Pregatit sa devii influencer IT?' className='register'>
       <form className='auth-form' onSubmit={handleSubmit}>
         <div className='fields-wrapper'>
           <Input icon={userIcon} placeholder='Full name' value={name} onChange={(e) => setName(e.target.value)} />

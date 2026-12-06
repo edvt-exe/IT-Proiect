@@ -21,6 +21,11 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 }
 
+.avatar-camera,
+.profile-sub {
+  display: none;
+}
+
 .profile-avatar {
   flex-shrink: 0;
   width: 200px;
@@ -72,6 +77,10 @@
   border: 3px solid rgba(0, 0, 0, 0.35);
   border-radius: 15px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.my-thumb .my-play {
+  display: none;
 }
 
 .my-thumb img {
@@ -248,5 +257,148 @@
   }
   .my-row h3 {
     font-size: 14px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .profile-wrapper {
+    justify-content: center;
+    padding: 116px 0 80px 38px;
+  }
+  .profile-container {
+    width: 1434px;
+    border-radius: 25px;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.25);
+  }
+  .profile-head {
+    gap: 53px;
+    padding: 16px 39px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  .profile-avatar {
+    width: 166px;
+    height: 166px;
+  }
+  .profile-head h1 {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: normal;
+  }
+  .profile-head {
+    align-items: flex-start;
+  }
+  .profile-avatar {
+    position: relative;
+  }
+  .avatar-camera {
+    display: block;
+    position: absolute;
+    left: 58px;
+    top: 58px;
+    width: 50px;
+    height: 50px;
+  }
+  .profile-head > div:last-child {
+    padding-top: 32px;
+  }
+  .profile-head > div:last-child > p {
+    display: none;
+  }
+  .profile-sub {
+    display: flex;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .profile-sub p {
+    width: 378px;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: normal;
+  }
+  .profile-sub .btn-gray {
+    width: 256px;
+    height: 53px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.25);
+    font-size: 28px;
+    font-weight: 600;
+  }
+  .toolbar-wrapper {
+    padding: 31px 66px 0 30px;
+  }
+  .toolbar-wrapper h2 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 53px;
+    transform: translateX(-47px);
+  }
+  .toolbar-wrapper .btn-gray {
+    height: 53px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.25);
+    font-size: 28px;
+  }
+  .toolbar-wrapper > .btn-gray {
+    width: 256px;
+    justify-content: center;
+  }
+  .grid-wrapper {
+    grid-template-columns: repeat(3, 360px);
+    gap: 96px 87px;
+    padding: 114px 0 90px 71px;
+  }
+  .my-thumb {
+    position: relative;
+    height: 200px;
+    aspect-ratio: auto;
+    border: 2px solid #3d3d3d;
+    border-radius: 13px;
+    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.25);
+  }
+  .my-thumb .my-play {
+    display: block;
+    position: absolute;
+    left: calc(50% - 25px);
+    top: calc(50% - 25px);
+    width: 50px;
+    height: 50px;
+  }
+  .my-row {
+    margin-top: 15px;
+  }
+  .my-row h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: normal;
+  }
+  .my-row button {
+    padding: 0;
+    font-size: 22px;
+    transform: rotate(90deg);
+  }
+  .my-views {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .my-views::before {
+    content: '';
+    border-left: 12px solid var(--white);
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    transform: scale(0.8);
+  }
+  .views-word {
+    display: none;
+  }
+}
+
+@media (min-width: 1201px) {
+  .profile-wrapper.behind-post {
+    visibility: hidden;
   }
 }

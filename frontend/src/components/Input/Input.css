@@ -29,3 +29,41 @@
     font-size: 16px;
     font-weight: 500;
 }
+.input-icon {
+    display: flex;
+    flex: none;
+}
+
+@media (min-width: 1201px) {
+    .input {
+        gap: 0;
+        height: 56px;
+        padding: 0;
+    }
+    .input-icon {
+        justify-content: center;
+        width: 71px;
+        padding-right: 12px;
+    }
+    .input img {
+        width: auto;
+        height: auto;
+    }
+    .input img[src*='lock'] {
+        position: relative;
+        top: -6px;
+    }
+    .input img[src*='user'] {
+        position: relative;
+        top: -2px;
+    }
+    .login .input-icon {
+        padding-right: 0;
+    }
+    .login .input img {
+        transform: scale(1.46);
+    }
+    .login .input img[src*='lock'] {
+        top: -11px;
+    }
+}

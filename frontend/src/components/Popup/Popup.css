@@ -116,19 +116,25 @@
   padding-right: 40px;
 }
 
-.post-fields input {
-  padding: 12px 10px;
+.post-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  font-size: 28px;
+  cursor: text;
+}
+
+.post-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
   background: none;
   color: var(--white);
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
   outline: none;
-  font-family: inherit;
-  font-size: 28px;
-}
-
-.post-fields input::placeholder {
-  color: var(--white);
+  font: inherit;
 }
 
 .post-fields .btn-dark {
@@ -159,5 +165,44 @@
   .popup-container {
     width: 92%;
     padding: 27px 37px 24px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .popup-wrapper {
+    background: transparent;
+  }
+  .popup-container.vlog-popup,
+  .popup-container.edit-popup {
+    position: fixed;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .vlog-popup .popup-close,
+  .edit-popup .popup-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: #000000;
+    font-size: 0;
+    cursor: pointer;
+  }
+  .vlog-popup .popup-close::before,
+  .vlog-popup .popup-close::after,
+  .edit-popup .popup-close::before,
+  .edit-popup .popup-close::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 15px;
+    width: 38px;
+    height: 2px;
+    background: #000000;
+    transform: rotate(45deg);
+  }
+  .vlog-popup .popup-close::after,
+  .edit-popup .popup-close::after {
+    transform: rotate(-45deg);
   }
 }

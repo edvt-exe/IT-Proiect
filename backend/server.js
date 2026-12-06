@@ -3,6 +3,9 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
 import { userModel, vlogModel } from './models.js';
 
 const app = express();
@@ -10,6 +13,40 @@ const PORT = 2005;
 
 app.use(cors());
 app.use(express.json());
+
+const uploadsDir = path.join(import.meta.dirname, 'uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
+app.use('/uploads', express.static(uploadsDir));
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: uploadsDir,
+    filename: (req, file, cb) => {
+      const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
+      cb(null, unique + path.extname(file.originalname).toLowerCase());
+    },
+  }),
+  limits: { fileSize: 100 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (file.fieldname === 'image' && !file.mimetype.startsWith('image/')) {
+      return cb(new Error('the placeholder must be an image'));
+    }
+    if (file.fieldname === 'video' && !file.mimetype.startsWith('video/')) {
+      return cb(new Error('the video file must be a video'));
+    }
+    cb(null, true);
+  },
+});
+
+const uploadFields = upload.fields([
+  { name: 'image', maxCount: 1 },
+  { name: 'video', maxCount: 1 },
+]);
+
+function removeFile(url) {
+  if (!url) return;
+  fs.unlink(path.join(uploadsDir, path.basename(url)), () => {});
+}
 
 mongoose
   .connect(process.env.MONGO_URL)
@@ -71,7 +108,6 @@ app.post('/api/auth/register', async (req, res) => {
   res.status(201).json({ message: 'account created' });
 });
 
-// login
 app.post('/api/auth/login', async (req, res) => {
   const { password } = req.body;
   const email = (req.body.email || '').trim().toLowerCase();
@@ -171,14 +207,17 @@ app.get('/api/vlogs/:id', async (req, res) => {
   res.json({ vlog: makeVlog(vlog, user) });
 });
 
-app.post('/api/vlogs', async (req, res) => {
+app.post('/api/vlogs', uploadFields, async (req, res) => {
   const user = await getUser(req);
   if (!user) {
     return res.status(401).json({ error: 'you must be logged in' });
   }
 
+  const files = req.files || {};
   const { title, description, tags } = req.body;
   if (!title) {
+    if (files.image) removeFile(files.image[0].filename);
+    if (files.video) removeFile(files.video[0].filename);
     return res.status(400).json({ error: 'the title is required' });
   }
 
@@ -188,6 +227,8 @@ app.post('/api/vlogs', async (req, res) => {
     title,
     description: description || '',
     tags: makeTags(tags),
+    image: files.image ? '/uploads/' + files.image[0].filename : '',
+    video: files.video ? '/uploads/' + files.video[0].filename : '',
   });
 
   res.status(201).json({ id: vlog.id });
@@ -256,6 +297,8 @@ app.delete('/api/vlogs/:id', async (req, res) => {
     return res.status(403).json({ error: 'you are not allowed to delete this vlog' });
   }
 
+  removeFile(vlog.image);
+  removeFile(vlog.video);
   await vlog.deleteOne();
   res.json({ message: 'vlog deleted' });
 });

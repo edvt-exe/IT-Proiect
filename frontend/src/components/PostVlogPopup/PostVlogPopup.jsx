@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Popup from '../Popup/Popup.jsx';
 import { api } from '../../api.js';
 import clipIcon from '../../assets/clip.svg';
@@ -10,15 +10,44 @@ export default function PostVlogPopup({ onClose, onChanged }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [tags, setTags] = useState('');
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState('');
+  const [dragging, setDragging] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const imageInput = useRef(null);
+
+  function chooseImage(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setError('The placeholder must be an image.');
+      return;
+    }
+    setError('');
+    setImage(file);
+    setPreview(URL.createObjectURL(file));
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    setDragging(false);
+    chooseImage(e.dataTransfer.files[0]);
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
 
+    const data = new FormData();
+    data.append('title', title);
+    data.append('description', description);
+    data.append('tags', tags);
+    if (image) {
+      data.append('image', image);
+    }
+
     try {
-      await api('/vlogs', 'POST', { title, description, tags });
+      await api('/vlogs', 'POST', data);
       setMessage('Vlog posted successfully!');
       onChanged();
       setTimeout(onClose, 1000);
@@ -30,11 +59,33 @@ export default function PostVlogPopup({ onClose, onChanged }) {
   return (
     <Popup className='post-popup' fit={fit} onClose={onClose}>
       <form className='post-form' onSubmit={handleSubmit}>
-        <div className='post-media'>
+        <div
+          className={dragging ? 'post-media dragging' : 'post-media'}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={handleDrop}
+        >
+          {image && <img className='post-preview' src={preview} alt='' />}
+
           <button className='pill-btn' type='button'>
             <img className='pill-icon' src={clipIcon} alt='' />
             Upload video
           </button>
+          <button className='pill-btn wide' type='button' onClick={() => imageInput.current.click()}>
+            <img className='pill-icon' src={clipIcon} alt='' />
+            {image ? 'Change placeholder image' : 'Upload placeholder image'}
+          </button>
+          <input
+            ref={imageInput}
+            type='file'
+            accept='image/*'
+            hidden
+            onChange={(e) => chooseImage(e.target.files[0])}
+          />
+          {image && <p className='file-name'>{image.name}</p>}
         </div>
 
         <div className='post-fields'>

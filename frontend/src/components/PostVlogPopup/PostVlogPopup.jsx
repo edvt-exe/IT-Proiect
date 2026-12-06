@@ -12,10 +12,12 @@ export default function PostVlogPopup({ onClose, onChanged }) {
   const [tags, setTags] = useState('');
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState('');
+  const [video, setVideo] = useState(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const imageInput = useRef(null);
+  const videoInput = useRef(null);
 
   function chooseImage(file) {
     if (!file) return;
@@ -28,10 +30,28 @@ export default function PostVlogPopup({ onClose, onChanged }) {
     setPreview(URL.createObjectURL(file));
   }
 
+  function chooseVideo(file) {
+    if (!file) return;
+    if (!file.type.startsWith('video/')) {
+      setError('The video file must be a video.');
+      return;
+    }
+    setError('');
+    setVideo(file);
+  }
+
   function handleDrop(e) {
     e.preventDefault();
     setDragging(false);
-    chooseImage(e.dataTransfer.files[0]);
+
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+
+    if (file.type.startsWith('video/')) {
+      chooseVideo(file);
+    } else {
+      chooseImage(file);
+    }
   }
 
   async function handleSubmit(e) {
@@ -44,6 +64,9 @@ export default function PostVlogPopup({ onClose, onChanged }) {
     data.append('tags', tags);
     if (image) {
       data.append('image', image);
+    }
+    if (video) {
+      data.append('video', video);
     }
 
     try {
@@ -70,9 +93,9 @@ export default function PostVlogPopup({ onClose, onChanged }) {
         >
           {image && <img className='post-preview' src={preview} alt='' />}
 
-          <button className='pill-btn' type='button'>
+          <button className='pill-btn' type='button' onClick={() => videoInput.current.click()}>
             <img className='pill-icon' src={clipIcon} alt='' />
-            Upload video
+            {video ? 'Change video' : 'Upload video'}
           </button>
           <button className='pill-btn wide' type='button' onClick={() => imageInput.current.click()}>
             <img className='pill-icon' src={clipIcon} alt='' />
@@ -85,7 +108,15 @@ export default function PostVlogPopup({ onClose, onChanged }) {
             hidden
             onChange={(e) => chooseImage(e.target.files[0])}
           />
-          {image && <p className='file-name'>{image.name}</p>}
+          <input
+            ref={videoInput}
+            type='file'
+            accept='video/*'
+            hidden
+            onChange={(e) => chooseVideo(e.target.files[0])}
+          />
+          {video && <p className='file-name'>Video: {video.name}</p>}
+          {image && <p className='file-name'>Image: {image.name}</p>}
         </div>
 
         <div className='post-fields'>

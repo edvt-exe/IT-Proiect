@@ -10,13 +10,18 @@ export default function VlogPopup({ vlog, onClose }) {
   return (
     <Popup className='vlog-popup' fit={fit} onClose={onClose}>
       {vlog.video ? (
-        <video className='vm-media' src={BASE + vlog.video} controls />
+        <video
+          className='vm-media'
+          src={BASE + vlog.video}
+          poster={vlog.image ? BASE + vlog.image : undefined}
+          controls
+        />
       ) : (
         vlog.image && <img className='vm-media' src={BASE + vlog.image} alt={vlog.title} />
       )}
       {!vlog.video && !vlog.image && <div className='vm-media vm-empty'></div>}
 
-      <img className='vm-play' src={playIcon} alt='' />
+      {!vlog.video && <img className='vm-play' src={playIcon} alt='' />}
 
       <h2 className='vm-title'>{vlog.title}</h2>
       <p className={vlog.liked ? 'vm-like liked' : 'vm-like'}>

@@ -133,3 +133,18 @@
     width: 1323px;
   }
 }
+
+@media (min-width: 1201px) {
+  body #root,
+  .container .page-container {
+    overflow: clip;
+  }
+  .background-container {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    overflow: hidden;
+  }
+}

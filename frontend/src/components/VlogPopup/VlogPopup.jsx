@@ -19,7 +19,7 @@ export default function VlogPopup({ vlog, onClose }) {
       <img className='vm-play' src={playIcon} alt='' />
 
       <h2 className='vm-title'>{vlog.title}</h2>
-      <p className='vm-like'>
+      <p className={vlog.liked ? 'vm-like liked' : 'vm-like'}>
         <img src={likeIcon} alt='' />
         {vlog.likes}
       </p>

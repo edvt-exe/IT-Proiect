@@ -1,7 +1,6 @@
 import './VlogCard.css';
 import { BASE } from '../../api.js';
-import likeOff from '../../assets/like.svg';
-import likeOn from '../../assets/like.svg';
+import likeIcon from '../../assets/like.svg';
 import playIcon from '../../assets/play.svg';
 
 export default function VlogCard({ vlog, onOpen, onLike, canDelete, onDelete }) {
@@ -16,8 +15,8 @@ export default function VlogCard({ vlog, onOpen, onLike, canDelete, onDelete }) 
         <h3 className='vcard-title' onClick={() => onOpen(vlog)}>
           {vlog.title}
         </h3>
-        <button className='vcard-like' onClick={() => onLike(vlog)}>
-          <img src={vlog.liked ? likeOn : likeOff} alt='like' />
+        <button className={vlog.liked ? 'vcard-like liked' : 'vcard-like'} onClick={() => onLike(vlog)}>
+          <img src={likeIcon} alt='like' />
           {vlog.likes}
         </button>
       </div>

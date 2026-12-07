@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import crypto from 'crypto';
 import { userModel, vlogModel } from './models.js';
 
 const app = express();
@@ -122,6 +123,49 @@ app.post('/api/auth/login', async (req, res) => {
   }
 
   res.json({ user: cleanUser(user) });
+});
+
+app.post('/api/auth/forgot-password', async (req, res) => {
+  const email = (req.body.email || '').trim().toLowerCase();
+
+  if (!email) {
+    return res.status(400).json({ error: 'complete the email field' });
+  }
+
+  const user = await userModel.findOne({ email });
+  if (user) {
+    user.resetToken = crypto.randomBytes(20).toString('hex');
+    user.resetExpires = Date.now() + 15 * 60 * 1000;
+    await user.save();
+
+    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    console.log('reset link for ' + email + ': ' + clientUrl + '/reset-password/' + user.resetToken);
+  }
+
+  res.json({ message: 'if the email has an account, a reset link was sent' });
+});
+
+app.post('/api/auth/reset-password', async (req, res) => {
+  const { token, password } = req.body;
+
+  if (!token || !password) {
+    return res.status(400).json({ error: 'complete the password field' });
+  }
+  if (password.length < 6) {
+    return res.status(400).json({ error: 'the password must be at least 6 characters long' });
+  }
+
+  const user = await userModel.findOne({ resetToken: token, resetExpires: { $gt: Date.now() } });
+  if (!user) {
+    return res.status(400).json({ error: 'the reset link is invalid or expired' });
+  }
+
+  user.password = bcrypt.hashSync(password, 10);
+  user.resetToken = undefined;
+  user.resetExpires = undefined;
+  await user.save();
+
+  res.json({ message: 'password changed' });
 });
 
 app.get('/api/auth/me', async (req, res) => {

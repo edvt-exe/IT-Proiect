@@ -6,10 +6,17 @@ import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 import { userModel, vlogModel } from './models.js';
 
 const app = express();
 const PORT = 2005;
+
+if (!process.env.JWT_SECRET) {
+  console.log('add JWT_SECRET to the .env file');
+  process.exit(1);
+}
 
 app.use(cors());
 app.use(express.json());
@@ -62,12 +69,14 @@ app.get('/api/health', (req, res) => {
 });
 
 async function getUser(req) {
-  if (!req.headers.userid) {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Bearer ')) {
     return null;
   }
 
   try {
-    return await userModel.findById(req.headers.userid);
+    const data = jwt.verify(header.slice(7), process.env.JWT_SECRET);
+    return await userModel.findById(data.id);
   } catch (e) {
     return null;
   }
@@ -121,7 +130,51 @@ app.post('/api/auth/login', async (req, res) => {
     return res.status(401).json({ error: 'email or password is incorrect' });
   }
 
-  res.json({ user: cleanUser(user) });
+  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  res.json({ user: cleanUser(user), token });
+});
+
+app.post('/api/auth/forgot-password', async (req, res) => {
+  const email = (req.body.email || '').trim().toLowerCase();
+
+  if (!email) {
+    return res.status(400).json({ error: 'complete the email field' });
+  }
+
+  const user = await userModel.findOne({ email });
+  if (user) {
+    user.resetToken = crypto.randomBytes(20).toString('hex');
+    user.resetExpires = Date.now() + 15 * 60 * 1000;
+    await user.save();
+
+    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    console.log('reset link for ' + email + ': ' + clientUrl + '/reset-password/' + user.resetToken);
+  }
+
+  res.json({ message: 'if the email has an account, a reset link was sent' });
+});
+
+app.post('/api/auth/reset-password', async (req, res) => {
+  const { token, password } = req.body;
+
+  if (!token || !password) {
+    return res.status(400).json({ error: 'complete the password field' });
+  }
+  if (password.length < 6) {
+    return res.status(400).json({ error: 'the password must be at least 6 characters long' });
+  }
+
+  const user = await userModel.findOne({ resetToken: token, resetExpires: { $gt: Date.now() } });
+  if (!user) {
+    return res.status(400).json({ error: 'the reset link is invalid or expired' });
+  }
+
+  user.password = bcrypt.hashSync(password, 10);
+  user.resetToken = undefined;
+  user.resetExpires = undefined;
+  await user.save();
+
+  res.json({ message: 'password changed' });
 });
 
 app.get('/api/auth/me', async (req, res) => {

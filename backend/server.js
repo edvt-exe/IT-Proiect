@@ -7,10 +7,16 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 import { userModel, vlogModel } from './models.js';
 
 const app = express();
 const PORT = 2005;
+
+if (!process.env.JWT_SECRET) {
+  console.log('add JWT_SECRET to the .env file');
+  process.exit(1);
+}
 
 app.use(cors());
 app.use(express.json());
@@ -63,12 +69,14 @@ app.get('/api/health', (req, res) => {
 });
 
 async function getUser(req) {
-  if (!req.headers.userid) {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Bearer ')) {
     return null;
   }
 
   try {
-    return await userModel.findById(req.headers.userid);
+    const data = jwt.verify(header.slice(7), process.env.JWT_SECRET);
+    return await userModel.findById(data.id);
   } catch (e) {
     return null;
   }
@@ -122,7 +130,8 @@ app.post('/api/auth/login', async (req, res) => {
     return res.status(401).json({ error: 'email or password is incorrect' });
   }
 
-  res.json({ user: cleanUser(user) });
+  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  res.json({ user: cleanUser(user), token });
 });
 
 app.post('/api/auth/forgot-password', async (req, res) => {

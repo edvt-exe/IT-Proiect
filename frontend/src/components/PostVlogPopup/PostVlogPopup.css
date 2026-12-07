@@ -52,9 +52,23 @@
     box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.25);
   }
   .post-popup .post-fields {
+    position: relative;
     justify-content: flex-start;
     gap: 0;
     padding-right: 0;
+  }
+  .post-popup .post-fields .message,
+  .post-popup .post-fields .error {
+    position: absolute;
+    top: 322px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .post-popup .post-fields .error {
+    color: #ffd0d0;
   }
   .post-popup .post-field {
     align-items: flex-end;
@@ -141,5 +155,64 @@
   .post-popup .pill-btn.wide {
     width: 400px;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 1200px) {
+  .popup-container.post-popup {
+    width: min(560px, 94%);
+    max-height: 92vh;
+    padding: 56px 20px 24px;
+    border-radius: 25px;
+  }
+  .popup-container.post-popup .popup-close {
+    top: 10px;
+    right: 18px;
+    font-size: 34px;
+    line-height: 1;
+  }
+  .post-popup .post-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .post-popup .post-media,
+  .post-popup .post-fields {
+    min-width: 0;
+  }
+  .post-popup .post-media {
+    min-height: 230px;
+    padding: 20px 0;
+    gap: 12px;
+  }
+  .post-popup .pill-btn,
+  .post-popup .pill-btn.wide {
+    width: 80%;
+    max-width: 280px;
+    padding: 10px 14px;
+    font-size: 18px;
+  }
+  .post-popup .post-fields {
+    justify-content: flex-start;
+    gap: 0;
+    padding-right: 0;
+  }
+  .post-popup .post-field {
+    padding: 14px 4px 10px;
+    font-size: 20px;
+  }
+  .post-popup .post-fields .btn-dark {
+    width: 100%;
+    max-width: 280px;
+    height: 56px;
+    margin-top: 28px;
+    font-size: 24px;
+  }
+  .post-popup .post-fields .message,
+  .post-popup .post-fields .error {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+  .post-popup .post-fields .error {
+    color: #ffd0d0;
   }
 }

@@ -99,6 +99,9 @@ app.post('/api/auth/register', async (req, res) => {
   if (!name || !phone || !email || !password) {
     return res.status(400).json({ error: 'complete all fields' });
   }
+  if (!/^\d+$/.test(phone)) {
+    return res.status(400).json({ error: 'the phone number must contain only digits' });
+  }
   if (!email.includes('@')) {
     return res.status(400).json({ error: 'invalid email' });
   }

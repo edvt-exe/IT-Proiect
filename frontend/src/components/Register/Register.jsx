@@ -48,7 +48,7 @@ export default function Register() {
       <form className='auth-form' onSubmit={handleSubmit}>
         <div className='fields-wrapper'>
           <Input icon={userIcon} placeholder='Full name' value={name} onChange={(e) => setName(e.target.value)} />
-          <Input icon={phoneIcon} type='tel' placeholder='Telephone' value={phone} onChange={(e) => setPhone(e.target.value)} />
+          <Input icon={phoneIcon} type='tel' placeholder='Telephone' value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))} />
           <Input icon={mailIcon} type='email' placeholder='E-mail' value={email} onChange={(e) => setEmail(e.target.value)} />
           <Input icon={lockIcon} type='password' placeholder='Password' value={password} onChange={(e) => setPassword(e.target.value)} />
           <Input icon={lockIcon} type='password' placeholder='Confirm Password' value={confirm} onChange={(e) => setConfirm(e.target.value)} />

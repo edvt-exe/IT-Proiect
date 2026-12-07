@@ -2,9 +2,9 @@ export const BASE = 'http://localhost:2005';
 
 export async function api(path, method = 'GET', body = null) {
   const headers = {};
-  const userId = localStorage.getItem('userId');
-  if (userId) {
-    headers.userid = userId;
+  const token = localStorage.getItem('token');
+  if (token) {
+    headers.Authorization = 'Bearer ' + token;
   }
 
   let sendBody = null;

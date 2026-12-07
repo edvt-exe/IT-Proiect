@@ -8,25 +8,25 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!localStorage.getItem('userId')) {
+    if (!localStorage.getItem('token')) {
       setLoading(false);
       return;
     }
 
     api('/auth/me')
       .then((data) => setUser(data.user))
-      .catch(() => localStorage.removeItem('userId'))
+      .catch(() => localStorage.removeItem('token'))
       .finally(() => setLoading(false));
   }, []);
 
   async function login(email, password) {
     const data = await api('/auth/login', 'POST', { email, password });
-    localStorage.setItem('userId', data.user.id);
+    localStorage.setItem('token', data.token);
     setUser(data.user);
   }
 
   function logout() {
-    localStorage.removeItem('userId');
+    localStorage.removeItem('token');
     setUser(null);
   }
 

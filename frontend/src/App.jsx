@@ -7,15 +7,13 @@ import Vlogs from './pages/Vlogs/Vlogs.jsx';
 import Login from './pages/Login/Login.jsx';
 import Register from './components/Register/Register.jsx';
 import ForgotPassword from './components/ForgotPassword/ForgotPassword.jsx';
+import ResetPassword from './components/ResetPassword/ResetPassword.jsx';
 import Profile from './pages/Profile/Profile.jsx';
 
 function Layout() {
   const location = useLocation();
-  const hideFooter =
-    location.pathname === '/' ||
-    location.pathname === '/login' ||
-    location.pathname === '/register' ||
-    location.pathname === '/forgot-password';
+  const hideFooter = location.pathname === '/' || location.pathname === '/login' || location.pathname === '/register'
+    || location.pathname === '/forgot-password' || location.pathname.startsWith('/reset-password');
 
   return (
     <>
@@ -37,6 +35,7 @@ export default function App() {
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
         <Route path='/forgot-password' element={<ForgotPassword />} />
+        <Route path='/reset-password/:token' element={<ResetPassword />} />
         <Route path='/profile' element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path='/post' element={<Navigate to='/profile' />} />
       </Route>

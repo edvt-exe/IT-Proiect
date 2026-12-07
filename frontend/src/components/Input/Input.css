@@ -49,10 +49,6 @@
         width: auto;
         height: auto;
     }
-    .input img[src*='lock'] {
-        position: relative;
-        top: -6px;
-    }
     .input img[src*='user'] {
         position: relative;
         top: -2px;
@@ -63,7 +59,9 @@
     .login .input img {
         transform: scale(1.46);
     }
-    .login .input img[src*='lock'] {
-        top: -11px;
+    .login .input:has(input[type='password']) img {
+        position: relative;
+        top: -8px;
+        transform: scale(1.37);
     }
 }

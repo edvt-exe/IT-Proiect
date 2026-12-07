@@ -5,6 +5,7 @@
     align-items: center;
     min-height: calc(100vh - 97px);
     padding: 46px 20px 30px;
+    top: 30px;
 }
 
 .auth-container {
@@ -107,7 +108,7 @@
         padding: 46px 20px 30px;
     }
     .login .auth-wrapper {
-        padding-top: 121px;
+        padding-top: 30px;
     }
     .auth-container {
         width: 703px;
@@ -156,14 +157,15 @@
         margin-bottom: 70px;
     }
     .register .auth-wrapper {
-        padding-top: 46px;
+        padding-top: 30px;
+    }
+
+    .register .auth-title {
+        max-width: none;
     }
     .register .auth-container {
         padding-top: 58px;
         padding-bottom: 70px;
-    }
-    .register .auth-title {
-        max-width: none;
     }
     .register .auth-form {
         margin-top: 51px;
